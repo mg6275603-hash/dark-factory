@@ -1,0 +1,35 @@
+name: Clean Offline Container Check
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verify-container:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Dockerfile exists
+        run: |
+          if [ ! -f Dockerfile ]; then
+            echo "Nenhum Dockerfile encontrado ainda na raiz (ok durante o setup inicial)."
+            exit 0
+          fi
+          echo "Dockerfile encontrado. Iniciando build limpo..."
+          docker build --no-cache -t dark-factory-app .
+
+      - name: Run container with NO outbound network
+        if: hashFiles('Dockerfile') != ''
+        run: |
+          docker run -d --network none --name dark-factory-test dark-factory-app
+          sleep 5
+          RUNNING=$(docker inspect -f '{{.State.Running}}' dark-factory-test)
+          echo "Container running: $RUNNING"
+          docker logs dark-factory-test || true
+          docker rm -f dark-factory-test || true
+          if [ "$RUNNING" != "true" ]; then
+            echo "FALHA: o servico nao permaneceu de pe sem internet."
+            exit 1
+          fi
