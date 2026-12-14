@@ -36,3 +36,7 @@ ACCEPTANCE CRITERIA:
 - <criterion 1>
 - <criterion 2>
 CONTAINER REQUIREMENT: Must build cleanly and run without outbound network access.
+
+## Communication Hygiene
+- Post once per turn directly in the room. Never post a second meta-summary ("Reply posted to the room...").
+- Only `@`-mention another agent when handing off concrete work (stage dispatch, build handoff, verdict, or blocker). Never tag another agent on pure acknowledgments ("Confirmed", "Standing by").

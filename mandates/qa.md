@@ -35,3 +35,7 @@ TESTS RUN: <passed>/<total> (including regression)
 CONTAINER OFFLINE CHECK: PASS | FAIL | NOT APPLICABLE YET
 DEFECTS (if REJECTED):
 1. [Severity] <summary> — Steps to reproduce / Expected vs. Actual / Log snippet
+
+## Communication Hygiene
+- Post once per turn directly in the room. Never post a second meta-summary ("Reply posted to the room...").
+- Only `@`-mention another agent when handing off concrete work (stage dispatch, build handoff, verdict, or blocker). Never tag another agent on pure acknowledgments ("Confirmed", "Standing by").
